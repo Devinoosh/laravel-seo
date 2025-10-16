@@ -1,0 +1,31 @@
+{
+    "name": "devinosh/laravel-seo",
+    "description": "A powerful and easy-to-use SEO package for Laravel to optimize your website’s meta tags, titles, and structured data.",
+    "type": "library",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "saeed hooshyar",
+            "email": "saeedhooshyar70@gmail.com",
+            "homepage": "https://saeidhooshyar.ir",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": ">=8.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Devinosh\\Seo\\": "src"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Devinosh\\Seo\\SeoServiceProvider"
+            ]
+        }
+    },
+    "version": "dev-main",
+    "minimum-stability": "dev"
+}
