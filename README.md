@@ -1,4 +1,4 @@
-# Laravelcity SEO Package
+# devinosh SEO Package
 
 A powerful SEO management package for Laravel, inspired by Yoast SEO. Easily analyze your content and improve your SEO
 by checking titles, meta descriptions, content length, focus keywords, images, and more.
@@ -10,7 +10,7 @@ by checking titles, meta descriptions, content length, focus keywords, images, a
 Install the package via Composer:
 
 ```php
-composer require laravelcity/seo
+composer require devinosh/laravel-seo
 ```
 
 ### Publish Configs
@@ -18,7 +18,7 @@ composer require laravelcity/seo
 Publish the config file and translation files:
 
 ```php
-php artisan vendor:publish --provider="Laravelcity\Seo\SeoServiceProvider" --tag=seo
+php artisan vendor:publish --provider="Devinosh\Seo\SeoServiceProvider" --tag=seo
 ```
 
 This will publish the **config/seo.php** file where you can customize SEO fields and settings.
@@ -30,7 +30,7 @@ If you are using Laravel < 11, add the service provider manually in config/app.p
 ```php
 'providers' => [
 // ...
-\Laravelcity\Seo\SeoServiceProvider::class,
+\Devinosh\Seo\SeoServiceProvider::class,
 ],
 ```
 
@@ -42,24 +42,25 @@ config/seo.php example:
 
 ```php
 return [
-    'fields' => [
-        'title' => \Laravelcity\Seo\Fields\Title::class,
-        'seo_title' => \Laravelcity\Seo\Fields\SeoTitle::class,
-        'focal_keyword' => \Laravelcity\Seo\Fields\FocalKeyword::class,
-        'description' => \Laravelcity\Seo\Fields\Description::class,
-        'first_paragraph' => \Laravelcity\Seo\Fields\FirstParagraph::class,
-        'slug' => \Laravelcity\Seo\Fields\Slug::class,
-        'content' => \Laravelcity\Seo\Fields\Content::class,
-        'slogan' => \Laravelcity\Seo\Fields\Slogan::class,
+    'fields'=>[
+        'title'=>\Devinosh\Seo\Fields\Title::class,
+        'seo_title'=>\Devinosh\Seo\Fields\SeoTitle::class,
+        'focal_keyword'=>\Devinosh\Seo\Fields\FocalKeyword::class,
+        'description'=>\Devinosh\Seo\Fields\Description::class,
+        'first_paragraph'=>\Devinosh\Seo\Fields\FirstParagraph::class,
+        'slug'=>\Devinosh\Seo\Fields\Slug::class,
+        'content'=>\Devinosh\Seo\Fields\Content::class,
+        'slogan'=>\Devinosh\Seo\Fields\Slogan::class,
     ],
 
-    'title_min_length' => 15,
-    'title_max_length' => 68,
-    'content_min_length' => 300,
-    'first_paragraph_max_length' => 350,
-    'description_min_length' => 80,
-    'description_max_length' => 168,
-    'tag_count' => 5,
+    /* config fields details */
+
+    'title_max_length' => 68 ,
+    'title_min_length' => 15 ,
+    'content_min_length' => 300 ,
+    'first_paragraph_max_length' => 350 ,
+    'description_min_length' => 80 ,
+    'description_max_length' => 168 ,
 ];
 ```
 
