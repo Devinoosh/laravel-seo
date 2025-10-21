@@ -17,11 +17,8 @@ class SeoTitle extends SeoAbstract
         if ($this->value != '') {
 
             if ($this->checkFocalKeywordInItems($this->value) !== false) {
-                $mod_focal_keyword = str_replace(' ', '-', $this->focal_keyword_field);
-                $value_new = str_replace($this->focal_keyword_field, $mod_focal_keyword, $this->value);
-                $ex = explode(' ', $value_new);
 
-                if ($this->checkFocalKeywordInItems(str_replace('-', ' ', $ex[0])) !== false) {
+                if (strpos( $this->value, $this->focal_keyword)===0) {
                     $this->messages[] = [
                         'label' => 'success',
                         'msg' => trans('Seo::seo.seo-title-has-focal-keyword-in-begin'),
@@ -39,7 +36,7 @@ class SeoTitle extends SeoAbstract
                 ];
             }
 
-            if (mb_strlen($this->value) > $this->config['title_max_length']) {
+            if ($this->strLen() > $this->config['title_max_length']) {
                 $this->messages[] = [
                     'label' => 'warning',
                     'msg' => trans('Seo::seo.seo-title-limit-character', ['number' => $this->config['title_max_length']]),

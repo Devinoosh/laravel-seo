@@ -17,12 +17,12 @@ class Title extends SeoAbstract
                 'msg' => trans('Seo::seo.title-no'),
             ];
         } else {
-            if (mb_strlen($this->value) > $this->config['title_max_length'] || mb_strlen($this->value) < $this->config['title_min_length']) {
+            if ($this->strLen() > $this->config['title_max_length'] || $this->strLen() < $this->config['title_min_length']) {
                 $this->messages[] = [
                     'label' => 'warning',
                     'msg' => trans('Seo::seo.title-limit', ['min' => $this->config['title_min_length'], 'max' => $this->config['title_max_length']]),
                 ];
-            } elseif (mb_strlen($this->value) >= $this->config['title_min_length'] && mb_strlen($this->value) <= $this->config['title_max_length']) {
+            } elseif ($this->strLen() >= $this->config['title_min_length'] && $this->strLen() <= $this->config['title_max_length']) {
                 $this->messages[] = [
                     'label' => 'success',
                     'msg' => trans('Seo::seo.title-good'),

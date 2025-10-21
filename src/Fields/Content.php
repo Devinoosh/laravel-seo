@@ -24,7 +24,7 @@ class Content extends SeoAbstract
             return ;
 
         // ✅ Content length check
-        $contentLength = mb_strlen($this->value);
+        $contentLength = $this->strLen();
         $minLength = $this->config['content_min_length'] ?? 100;
 
         if ($contentLength < $minLength) {

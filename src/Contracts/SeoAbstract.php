@@ -180,7 +180,7 @@ abstract class SeoAbstract
         libxml_use_internal_errors(true);
 
         $encodedHtml = mb_convert_encoding($html ?: '<p></p>', 'HTML-ENTITIES', 'UTF-8');
-        @$dom->loadHTML('<?xml encoding="UTF-8">' . $encodedHtml, LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
+        @$dom->loadHTML('<?xml encoding="UTF-8">' . $encodedHtml);
 
         libxml_clear_errors();
         return $dom;
